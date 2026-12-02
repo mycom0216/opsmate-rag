@@ -1,0 +1,18 @@
+[
+  {"question": "DB 커넥션 풀이 고갈되면 어떻게 하나요?", "expect_doc": "db-connection-pool-exhaustion"},
+  {"question": "idle in transaction 세션은 어떻게 종료하나요?", "expect_doc": "db-connection-pool-exhaustion"},
+  {"question": "5xx 비율이 몇 퍼센트면 SEV1인가요?", "expect_doc": "api-5xx-spike"},
+  {"question": "배포 직후 장애가 나면 먼저 뭘 하죠?", "expect_doc": "api-5xx-spike"},
+  {"question": "No space left on device 오류가 나면?", "expect_doc": "disk-full"},
+  {"question": "삭제된 파일이 디스크를 잡고 있으면 어떻게 확인하나요?", "expect_doc": "disk-full"},
+  {"question": "롤백은 언제 해야 하나요?", "expect_doc": "deploy-rollback"},
+  {"question": "컬럼 삭제 마이그레이션이 포함된 배포는 롤백 가능한가요?", "expect_doc": "deploy-rollback"},
+  {"question": "캐시 스탬피드를 막으려면 TTL을 어떻게 설정하나요?", "expect_doc": "redis-cache-stampede"},
+  {"question": "SEV1 응답 시간은 얼마인가요?", "expect_doc": "oncall-escalation-policy"},
+  {"question": "포스트모템은 며칠 안에 써야 하나요?", "expect_doc": "oncall-escalation-policy"},
+  {"question": "결제 타임아웃 장애의 원인은 무엇이었나요?", "expect_doc": "postmortem-2026-03-payment-timeout"},
+  {"question": "쿠버네티스 노드 업그레이드 절차를 알려줘", "expect_doc": null},
+  {"question": "점심 메뉴 추천해줘", "expect_doc": null},
+  {"question": "Kafka 컨슈머 랙이 늘어나면 어떻게 하나요?", "expect_doc": null},
+  {"question": "신입 사원 연차 규정은?", "expect_doc": null}
+]

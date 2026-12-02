@@ -1,0 +1,12 @@
+[project]
+name = "opsmate"
+version = "0.1.0"
+description = "OpsMate - 장애 런북/포스트모템 RAG (근거 인용 + 기권)"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+opsmate = "opsmate.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
