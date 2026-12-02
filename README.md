@@ -17,7 +17,7 @@ python -m unittest discover -s tests
 data/runbooks/   합성 런북 7개 (마크다운)
 src/opsmate/     chunker · bm25 · rag · evaluate · cli · server
 eval/golden.json 골든셋 (답변 12 + 기권 4)
-docs/            요구사항 분석서·명세서, 개발일정표, 포트폴리오, 순서도
+docs/            요구사항 분석서·명세서, 데이터 정의서, 개발일정표, 포트폴리오, 순서도
 ```
 
 ## 동작
