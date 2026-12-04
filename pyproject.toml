@@ -8,5 +8,14 @@ dependencies = []
 [project.scripts]
 opsmate = "opsmate.cli:main"
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[tool.setuptools]
+packages = ["opsmate", "opsmate._docs", "opsmate._eval"]
+
+[tool.setuptools.package-dir]
+"opsmate" = "src/opsmate"
+"opsmate._docs" = "data/runbooks"
+"opsmate._eval" = "eval"
+
+[tool.setuptools.package-data]
+"opsmate._docs" = ["*.md"]
+"opsmate._eval" = ["*.json"]

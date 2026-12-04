@@ -6,7 +6,10 @@ from pathlib import Path
 from .bm25 import BM25, tokenize
 from .chunker import Chunk, load_chunks
 
-DEFAULT_DATA = Path(__file__).resolve().parents[2] / "data" / "runbooks"
+# The wheel includes resources alongside the module; source checkouts
+# keep the original dataset location.
+_bundled_corpus = Path(__file__).resolve().parent / "_docs"
+DEFAULT_DATA = _bundled_corpus if _bundled_corpus.is_dir() else Path(__file__).resolve().parents[2] / "data" / "runbooks"
 ABSTAIN_MSG = "근거 문서에서 답을 찾지 못했습니다. 담당 온콜 또는 런북 작성자에게 문의하세요."
 
 
