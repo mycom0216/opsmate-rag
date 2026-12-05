@@ -17,6 +17,7 @@ def tokenize(text: str) -> list[str]:
     out: list[str] = []
     for m in _TOKEN.findall(text.lower()):
         if "가" <= m[0] <= "힣":
+            # 연속된 한글을 한 글자씩 겹치는 두 글자 조각으로 나눈다. 표기가 조금 달라도 겹치는 조각은 검색에 남고, 한 글자 단어는 그대로 남긴다.
             out.extend([m] if len(m) == 1 else [m[i:i + 2] for i in range(len(m) - 1)])
         else:
             out.append(m)
@@ -32,6 +33,7 @@ class BM25:
         self.n = len(docs)
         df: Counter = Counter()
         for c in self.tf:
+            # 문서 빈도 DF는 문서 안 반복 횟수가 아니라 해당 용어가 나온 문서 수다. Counter의 키만 더하면 문서마다 한 번만 반영된다.
             df.update(c.keys())
         self.df = df
 
@@ -42,6 +44,7 @@ class BM25:
 
     def score(self, q_tokens: list[str], i: int) -> float:
         s, tf, dl = 0.0, self.tf[i], self.len[i]
+        # 같은 질의 단어가 반복돼도 한 번만 채점한다. 분모는 빈도 증가의 효과를 완만하게 하고 긴 문서에 단어가 많다는 이유만으로 유리해지는 것을 줄인다.
         for t in set(q_tokens):
             f = tf.get(t, 0)
             if f:

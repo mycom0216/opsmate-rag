@@ -23,6 +23,7 @@ async function go(e) {
 
 
 def make_handler(mate: OpsMate):
+    # 미리 만든 검색 인스턴스를 핸들러가 공유한다. 요청 때마다 런북을 다시 읽거나 색인을 구성하지 않는다.
     class H(BaseHTTPRequestHandler):
         def do_GET(self):
             u = urlparse(self.path)
@@ -32,6 +33,7 @@ def make_handler(mate: OpsMate):
                 ctype = "application/json"
             else:
                 body, ctype = PAGE, "text/html"
+            # Content-Length는 글자 수가 아니라 실제 전송 바이트 수여야 한다. 한글이 포함돼도 맞도록 UTF-8 인코딩 이후 길이를 구한다.
             data = body.encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", ctype + "; charset=utf-8")

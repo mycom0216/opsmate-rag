@@ -36,6 +36,7 @@ class Answer:
 class OpsMate:
     def __init__(self, chunks: list[Chunk], min_coverage: float = 0.2, top_k: int = 3):
         self.chunks, self.min_coverage, self.top_k = chunks, min_coverage, top_k
+        # 본문뿐 아니라 문서명과 섹션 제목도 색인에 넣어, 사용자가 런북 제목이나 장애 이름으로 질문해도 후보가 잡히게 한다.
         self.index = BM25([f"{c.doc} {c.title} {c.heading} {c.text}" for c in chunks])
 
     @classmethod
@@ -54,6 +55,7 @@ class OpsMate:
         if not hits:
             return Answer(question, True, ABSTAIN_MSG, 0.0)
         q = tokenize(question)
+        # 검색 1위 점수만으로 답변을 확정하지 않는다. 질의 용어가 해당 청크에 충분히 포함되었는지 별도로 평가하고 부족하면 성급한 안내를 피한다.
         cov = self._coverage(q, hits[0][0])
         if cov < self.min_coverage:
             return Answer(question, True, ABSTAIN_MSG, round(cov, 3))
@@ -67,6 +69,7 @@ class OpsMate:
             c = self.chunks[i]
             cand = [(len(qs & set(tokenize(l))), n, l.strip())
                     for n, l in enumerate(c.text.splitlines()) if l.strip()]
+            # 겹치는 검색어 수로 먼저 문장을 고른 후, 출력에서는 원문 줄 번호 순서를 회복한다. 관련 문장을 뽑으면서 원래 설명 흐름을 유지한다.
             top = sorted(cand, key=lambda x: (-x[0], x[1]))[:3]
             picked = [l for ov, _, l in sorted(top, key=lambda x: x[1]) if ov > 0]
             if picked:

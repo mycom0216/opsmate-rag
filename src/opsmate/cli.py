@@ -19,6 +19,7 @@ def main(argv: list[str] | None = None) -> int:
     s = sub.add_parser("serve")
     s.add_argument("--port", type=int, default=8000)
     args = p.parse_args(argv)
+    # 질문·평가·서버 모두 같은 검색 객체 생성 경로를 쓰므로 CLI와 브라우저의 답변 판단 기준이 일치한다.
     mate = OpsMate.from_dir()
     if args.cmd == "ask":
         r = mate.ask(args.question)

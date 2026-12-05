@@ -11,6 +11,7 @@ DEFAULT_GOLDEN = _bundled_golden if _bundled_golden.is_file() else Path(__file__
 
 def run_eval(mate: OpsMate, golden_path: str | Path = DEFAULT_GOLDEN) -> dict:
     items = json.loads(Path(golden_path).read_text(encoding="utf-8"))
+    # 정답 문서가 있는 질문은 검색 성공률을, 없는 질문은 기권 정확도를 본다. 정답이 있는데 기권한 경우는 별도 지표로 남긴다.
     ans = [i for i in items if i["expect_doc"]]
     una = [i for i in items if not i["expect_doc"]]
     h1 = h3 = false_abstain = correct_abstain = 0
