@@ -50,6 +50,8 @@ class OpsMate:
         hit = sum(self.index.idf(t) for t in uniq if t in self.index.tf[chunk_idx])
         return hit / total if total else 0.0
 
+    # 운영 질문에 대해 문서에서 관련 단서를 찾는 기능입니다. 점수가 높다는 사실은 현재 장애 상태를 관측했다는 뜻은 아닙니다.
+    # 답변에 근거가 있어도 실제 조치 전에는 대상 시스템과 문서 적용 범위를 확인하세요.
     def ask(self, question: str) -> Answer:
         hits = self.index.search(question, self.top_k)
         if not hits:
